@@ -18,7 +18,7 @@ return {
     },
   },
   { "vim-scripts/Align",            cmd = "Align" },
-  { "tversteeg/registers.nvim",     config = true, keys = { '"', { "<C-r>", mode = "i" } } },
+  { url = "https://codeberg.org/fosk/registers.nvim.git", config = true, keys = { '"', { "<C-r>", mode = "i" } } },
   { "kyazdani42/nvim-web-devicons", config = true },
   {
     "nvim-treesitter/nvim-treesitter",
