@@ -31,7 +31,9 @@ mm = ["rebase", "-s", "megamerge", "-A", "in_megamerge"]
 [revset-aliases]
 "closest_bookmark(to)" = "heads(::to & bookmarks())"
 "in_merge(merge)" = "merge- ~ ::trunk()"
-"megamerge" = "exactly((mine() & merges()) ~ ::trunk(), 1)"
+"megamerges" = "(mine() & merges()) ~ ::trunk()"
+# The megamerge closest to @, so older megamerges elsewhere do not cause an error
+"megamerge" = "exactly(heads(::@ & megamerges), 1)"
 "in_megamerge" = "in_merge(megamerge)"
 
 [template-aliases]
@@ -68,13 +70,6 @@ command = ["/opt/homebrew/bin/uv", "run", "ruff", "format", "--stdin-filename=$p
 patterns = ["glob:**/*.py"]
 
 [merge-tools.ksdiff]
-program = "/usr/local/bin/ksdiff"
 diff-invocation-mode = "file-by-file"
-diff-args = [
-  "--partial-changeset",
-  "--relative-path",
-  "$right",
-  "--",
-  "$left",
-  "$right"
-]
+diff-args = ["--partial-changeset", "$left", "$right"]
+merge-args = ["--merge", "--output", "$output", "--base", "$base", "$left", "$right"]
